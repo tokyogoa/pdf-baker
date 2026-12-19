@@ -1,165 +1,114 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDF Baker - Free Image to PDF Converter | 무료 이미지 PDF 변환</title>
-    <meta name="description" content="Convert images to PDF for free. No registration required. Support JPG, PNG, GIF, WEBP. Mobile-friendly design. 무료 이미지 PDF 변환기 - 로그인 없이 간편하게 사용하세요.">
-    <meta name="keywords" content="PDF converter, image to PDF, free PDF maker, JPG to PDF, PNG to PDF, online PDF tools, 이미지 PDF 변환, PDF 만들기">
-    <meta name="author" content="PDF Baker">
-    <meta name="robots" content="index, follow">
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://pdf-baker.netlify.app/">
-    <meta property="og:title" content="PDF Baker - Free Image to PDF Converter">
-    <meta property="og:description" content="Convert images to PDF for free. No registration required. Support multiple formats. Mobile-friendly design.">
-    <meta property="og:image" content="https://pdf-baker.netlify.app/og-image.png">
-    <meta property="og:site_name" content="PDF Baker">
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://pdf-baker.netlify.app/">
-    <meta property="twitter:title" content="PDF Baker - Free Image to PDF Converter">
-    <meta property="twitter:description" content="Convert images to PDF for free. No registration required. Support multiple formats.">
-    <meta property="twitter:image" content="https://pdf-baker.netlify.app/og-image.png">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
-    
-    <!-- PWA Manifest -->
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#007aff">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="PDF Baker">
-    
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://pdf-baker.netlify.app/">
-    
-    <!-- CSS -->
-    <link rel="stylesheet" href="styles.css">
-    
-    <!-- jsPDF Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    
-    <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "PDF Baker",
-        "description": "Free online image to PDF converter. Convert JPG, PNG, GIF, WEBP to PDF without registration.",
-        "url": "https://pdf-baker.netlify.app",
-        "applicationCategory": "UtilityApplication",
-        "operatingSystem": "Web",
-        "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-        },
-        "featureList": [
-            "Free image to PDF conversion",
-            "No registration required",
-            "Multiple image format support",
-            "Mobile-friendly interface",
-            "Multi-language support"
-        ]
-    }
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PDF Baker — 이미지 PDF 변환 | 무료·업로드 없음</title>
+  <meta name="description" content="사진과 이미지를 PDF로 무료 변환. 파일은 서버에 올라가지 않고 브라우저 안에서만 처리됩니다. JPG·PNG·WEBP·HEIC 지원, 로그인 없음.">
+  <link rel="canonical" href="https://tokyogoa.github.io/pdf-baker/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PDF Baker — 이미지 PDF 변환">
+  <meta property="og:description" content="업로드 없이, 브라우저에서 바로 PDF로. 무료·로그인 없음.">
+  <meta property="og:url" content="https://tokyogoa.github.io/pdf-baker/">
+  <meta name="theme-color" content="#eff1f3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f6a9e'/%3E%3Cpath d='M32 22h24l14 14v42H32z' fill='white'/%3E%3Cpath d='M56 22v14h14' fill='%23cfe3f0'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="baker.css?v=2">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"PDF Baker","url":"https://tokyogoa.github.io/pdf-baker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+  </script>
 </head>
 <body>
-    <div class="container">
-        <div class="language-selector">
-            <select id="languageSelect">
-                <option value="en">English</option>
-                <option value="ja">日本語</option>
-                <option value="zh">中文</option>
-                <option value="ko">한국어</option>
-            </select>
+  <header class="topbar">
+    <a class="brand" href="https://www.wareki.org/">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>
+      <span class="brand-name">PDF Baker</span>
+    </a>
+    <nav class="lang" aria-label="Language">
+      <button type="button" data-lang="ko">KO</button>
+      <button type="button" data-lang="ja">JA</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="zh">ZH</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <p class="eyebrow" data-i18n="eyebrow">업로드 없음 · 횟수 제한 없음 · 로그인 없음</p>
+      <h1 data-i18n="headline">사진을 PDF로,<br>그 자리에서.</h1>
+      <p class="sub" data-i18n="sub">파일은 서버에 올라가지 않아요. 전부 이 브라우저 안에서 처리됩니다.</p>
+    </section>
+
+    <section class="card">
+      <label class="drop" id="drop-zone">
+        <input type="file" id="file-input" accept="image/*,.heic,.heif" multiple hidden>
+        <span class="drop-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V5m0 0-4 4m4-4 4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+        <strong data-i18n="dropTitle">사진 고르기</strong>
+        <small data-i18n="dropSub">눌러서 선택하거나, 여기로 끌어다 놓으세요 · JPG·PNG·WEBP·HEIC</small>
+      </label>
+
+      <div id="file-area" hidden>
+        <div class="file-head">
+          <p id="file-count" aria-live="polite"></p>
+          <button type="button" class="ghost-btn" id="clear-btn" data-i18n="clear">전부 지우기</button>
         </div>
-        
-        <header class="header">
-            <h1 id="appTitle">PDF Baker</h1>
-            <p id="appSubtitle">Images to PDF. Simply.</p>
-        </header>
+        <ul class="file-list" id="file-list"></ul>
 
-        <main>
-            <div class="upload-section">
-                <div class="upload-area" id="fileDropArea">
-                    <div class="upload-icon">▦▦▦</div>
-                    <div class="upload-text">
-                        <h2 id="dropTitle">Drag images here</h2>
-                        <button type="button" class="select-files-button" id="selectFilesButton">Select Files</button>
-                    </div>
-                    <input type="file" id="fileInput" accept="image/*" multiple>
-                </div>
+        <div class="options">
+          <div class="field">
+            <label for="page-size" data-i18n="pageSize">용지</label>
+            <select id="page-size">
+              <option value="a4" data-i18n="a4">A4</option>
+              <option value="letter" data-i18n="letter">레터</option>
+              <option value="image" data-i18n="imageSize">이미지 크기 그대로</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="margin" data-i18n="margin">여백</label>
+            <select id="margin">
+              <option value="10" data-i18n="marginNormal">보통</option>
+              <option value="0" data-i18n="marginNone">없음</option>
+              <option value="20" data-i18n="marginWide">넓게</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="quality" data-i18n="quality">화질</label>
+            <select id="quality">
+              <option value="0.85" data-i18n="qualityGood">좋게 (권장)</option>
+              <option value="0.95" data-i18n="qualityHigh">최고</option>
+              <option value="0.65" data-i18n="qualitySmall">작게</option>
+            </select>
+          </div>
+        </div>
 
-                <div class="file-list" id="fileList" style="display: none;">
-                    <h3 id="selectedImagesTitle">Selected Images</h3>
-                    <div id="imagePreview"></div>
-                </div>
-            </div>
+        <button type="button" class="primary-btn" id="convert-btn" data-i18n="convert">PDF 만들기</button>
+        <p class="status" id="status" aria-live="polite"></p>
+        <div class="result-actions" id="result-actions" hidden>
+          <a class="primary-btn download" id="download-link" download="pdf-baker.pdf" data-i18n="download">PDF 저장</a>
+          <button type="button" class="ghost-btn big" id="share-btn" data-i18n="share">공유하기</button>
+        </div>
+      </div>
+    </section>
 
-            <div class="options-section" id="optionsSection" style="display: none;">
-                <h3 id="settingsTitle">Settings</h3>
-                <div class="options-grid">
-                    <div class="option-group">
-                        <label for="pageSize" id="pageSizeLabel">Page Size</label>
-                        <select id="pageSize">
-                            <option value="a4" id="pageA4">A4</option>
-                            <option value="a3" id="pageA3">A3</option>
-                            <option value="letter" id="pageLetter">Letter</option>
-                            <option value="custom" id="pageCustom">Auto Fit</option>
-                        </select>
-                    </div>
-                    <div class="option-group">
-                        <label for="orientation" id="orientationLabel">Orientation</label>
-                        <select id="orientation">
-                            <option value="portrait" id="orientPortrait">Portrait</option>
-                            <option value="landscape" id="orientLandscape">Landscape</option>
-                        </select>
-                    </div>
-                    <div class="option-group">
-                        <label for="quality" id="qualityLabel">Quality</label>
-                        <select id="quality">
-                            <option value="1.0" id="qualityHigh">High</option>
-                            <option value="0.8" selected id="qualityGood">Good</option>
-                            <option value="0.6" id="qualityMedium">Medium</option>
-                            <option value="0.4" id="qualityLow">Low</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
+    <section class="points">
+      <div><strong data-i18n="point1Title">서버 업로드 없음</strong><p data-i18n="point1">신분증·계약서 사진도 안심하고 변환하세요.</p></div>
+      <div><strong data-i18n="point2Title">아이폰 사진 그대로</strong><p data-i18n="point2">HEIC와 스크린샷(PNG)도 바로 PDF가 됩니다.</p></div>
+      <div><strong data-i18n="point3Title">순서 바꾸기</strong><p data-i18n="point3">위·아래 버튼으로 페이지 순서를 정하세요.</p></div>
+    </section>
+  </main>
 
-            <div class="action-section" id="actionSection" style="display: none;">
-                <div class="progress-container" id="progressContainer" style="display: none;">
-                    <div class="progress-bar">
-                        <div class="progress-fill" id="progressFill"></div>
-                    </div>
-                </div>
-                <button class="convert-button" id="convertButton">
-                    <span class="button-text" id="createPDFText">Create PDF</span>
-                    <span class="loading-spinner" style="display: none;">⏳</span>
-                </button>
-                <button class="clear-button" id="clearButton">
-                    <span id="restartText">Clear All</span>
-                </button>
-            </div>
-        </main>
+  <footer>
+    <nav>
+      <a href="about.html" data-i18n="about">소개</a>
+      <a href="guide.html" data-i18n="guide">사용법</a>
+      <a href="privacy.html" data-i18n="privacy">개인정보</a>
+      <a href="https://www.wareki.org/">wareki.org</a>
+    </nav>
+    <p>© <span id="year">2026</span> PDF Baker</p>
+  </footer>
 
-        <footer class="footer">
-            <div class="footer-links">
-                <a href="about.html" id="aboutLink">About</a>
-                <span class="footer-divider">|</span>
-                <a href="guide.html" id="guideLink">User Guide</a>
-                <span class="footer-divider">|</span>
-                <a href="privacy.html" id="privacyLink">Privacy Policy</a>
-            </div>
-            <p class="footer-copyright">© 2025. azzaman All Rights Reserved.</p>
-        </footer>
-    </div>
-
-    <script src="script.js"></script>
+  <script src="baker.js?v=2" defer></script>
 </body>
 </html>
